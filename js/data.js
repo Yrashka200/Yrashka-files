@@ -258,6 +258,7 @@ async function loadProjects() {
               ...p,
               runtime: lp.runtime || p.runtime,
               entry: lp.entry || p.entry,
+              updatedAt: lp.updatedAt || lp.updated_at || lp.pushed_at || p.updatedAt,
               tree: lp.tree || p.tree,
               files: (lp.files && lp.files.length) ? lp.files : p.files,
               zip: lp.zip || p.zip,
@@ -291,6 +292,7 @@ async function loadProjects() {
       private: !!p.private,
       topics: p.topics || [],
       updated: p.updated || "",
+      updatedAt: p.updatedAt || p.updated_at || p.pushed_at || p.updated || "",
       runtime: p.runtime || "none",
       entry: p.entry || "index.html",
       files: p.files || [],
@@ -321,6 +323,7 @@ function mapRepo(r) {
     private: !!r.private,
     topics: r.topics || [],
     updated: timeAgo(r.pushed_at || r.updated_at),
+    updatedAt: r.pushed_at || r.updated_at || "",
     runtime: "none", // по умолчанию не запускается; manifest может переопределить
     entry: "index.html",
     default_branch: branch,

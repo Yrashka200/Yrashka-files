@@ -16,6 +16,8 @@ const notesEmpty   = document.getElementById("notesEmpty");
 const countLabel   = document.getElementById("countLabel");
 const searchInput  = document.getElementById("searchInput");
 const shuffleBtn   = document.getElementById("shuffleBtn");
+const sortControl  = document.querySelector(".sort-control");
+const sortSelect   = document.getElementById("sortSelect");
 const heroTitle    = document.getElementById("heroTitle");
 const heroSubtitle = document.getElementById("heroSubtitle");
 
@@ -44,18 +46,20 @@ function switchView(view) {
     notesView.style.display = "none";
     changesView.style.display = "none";
     searchWrap.style.display = "";
+    sortControl.style.display = "";
     countLabel.style.display = "";
     heroTitle.textContent = "My projects, live and downloadable";
     heroSubtitle.textContent = "Browse, inspect files, and grab any public project as a ZIP — no cloning needed.";
     searchInput.placeholder = "Search projects, languages, tags...";
     shuffleBtn.style.display = "";
     renderCount();
-    renderGrid(filteredProjects);
+    renderGrid(sortProjects(filteredProjects));
   } else if (view === "notes") {
     filesView.style.display = "none";
     notesView.style.display = "";
     changesView.style.display = "none";
     searchWrap.style.display = "";
+    sortControl.style.display = "none";
     countLabel.style.display = "";
     heroTitle.textContent = "Notes & snippets";
     heroSubtitle.textContent = "Bits of code, cheatsheets, and gists I keep around.";
@@ -121,6 +125,50 @@ function renderGrid(list) {
 
     grid.appendChild(card);
   });
+}
+
+function sortProjects(list) {
+  if (sortSelect.value === "date") {
+    return [...list].sort((a, b) => projectTimestamp(b) - projectTimestamp(a) || a.name.localeCompare(b.name));
+  }
+  if (sortSelect.value === "language") {
+    return [...list].sort((a, b) => {
+      const languageA = (a.lang || "").trim();
+      const languageB = (b.lang || "").trim();
+      if (!languageA && languageB) return 1;
+      if (languageA && !languageB) return -1;
+      return languageA.localeCompare(languageB) || a.name.localeCompare(b.name);
+    });
+  }
+  return list;
+}
+
+function projectTimestamp(project) {
+  const updated = String(project.updatedAt || project.updated || "").trim();
+  if (!updated) return 0;
+  if (/^just now$/i.test(updated)) return Date.now();
+
+  const relativeDate = updated.match(/^(\d+)\s+(minute|hour|day|week|month|year)s?\s+ago$/i);
+  if (relativeDate) {
+    const unitsInMs = {
+      minute: 60 * 1000,
+      hour: 60 * 60 * 1000,
+      day: 24 * 60 * 60 * 1000,
+      week: 7 * 24 * 60 * 60 * 1000,
+      month: 30 * 24 * 60 * 60 * 1000,
+      year: 365 * 24 * 60 * 60 * 1000
+    };
+    return Date.now() - Number(relativeDate[1]) * unitsInMs[relativeDate[2].toLowerCase()];
+  }
+  if (/^last week$/i.test(updated)) return Date.now() - 7 * 24 * 60 * 60 * 1000;
+  if (/^last month$/i.test(updated)) return Date.now() - 30 * 24 * 60 * 60 * 1000;
+
+  const dateString = updated.replace(/^on\s+/i, "");
+  const parseableDate = /^on\s+/i.test(updated)
+    ? `${dateString}, ${new Date().getFullYear()}`
+    : dateString;
+  const timestamp = Date.parse(parseableDate);
+  return Number.isNaN(timestamp) ? 0 : timestamp;
 }
 
 function renderCount() {
@@ -311,7 +359,7 @@ searchInput.addEventListener("input", (e) => {
 
   if (currentView === "files") {
     filteredProjects = searchProjects(q);
-    renderGrid(filteredProjects);
+    renderGrid(sortProjects(filteredProjects));
   } else {
     filteredNotes = allNotes.filter((n) =>
       n.title.toLowerCase().includes(q) ||
@@ -322,6 +370,8 @@ searchInput.addEventListener("input", (e) => {
     renderNotes(filteredNotes);
   }
 });
+
+sortSelect.addEventListener("change", () => renderGrid(sortProjects(filteredProjects)));
 
 function searchProjects(query) {
   return PROJECTS.filter((p) =>
@@ -369,7 +419,7 @@ loadProjects()
   .then(({ projects }) => {
     filteredProjects = searchProjects(searchInput.value.toLowerCase().trim());
     renderCount();
-    renderGrid(filteredProjects);
+    renderGrid(sortProjects(filteredProjects));
   })
   .catch((err) => {
     console.error("[main] Failed to load projects:", err);
