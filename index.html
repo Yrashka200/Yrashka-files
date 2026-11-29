@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yrashka's Playground</title>
-  <link rel="stylesheet" href="css/style.css?v=20261128-ui" />
+  <link rel="stylesheet" href="css/style.css?v=20261129-themes" />
 </head>
 <body>
 
@@ -15,6 +15,14 @@
       <nav class="topbar-right">
         <button class="info-trigger" id="infoTrigger" type="button" aria-expanded="false" aria-controls="infoPanel">What is this?</button>
         <a href="https://github.com/Yrashka200" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="menu-trigger" id="menuTrigger" type="button" aria-label="Open options menu" aria-expanded="false" aria-controls="optionsMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+      <nav class="options-menu" id="optionsMenu" aria-label="Main menu" hidden>
+        <a class="options-menu-item" href="settings.html">Settings</a>
+        <a class="options-menu-item" href="index.html">Projects</a>
+        <a class="options-menu-item" href="changes.html">Changes</a>
       </nav>
       <section class="info-panel" id="infoPanel" role="dialog" aria-labelledby="infoTitle" hidden>
         <div class="info-panel-header">
@@ -111,6 +119,8 @@
   <script src="js/data.js?v=20261128-ui"></script>
   <script src="js/main.js"></script>
   <script src="js/info.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/settings.js"></script>
 
 </body>
 </html>

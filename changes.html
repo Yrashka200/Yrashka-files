@@ -4,12 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Changes — Yrashka's Playground</title>
-  <link rel="stylesheet" href="css/style.css?v=20261128-ui" />
+  <script>if (window.self !== window.top) document.documentElement.classList.add("embedded");</script>
+  <link rel="stylesheet" href="css/style.css?v=20261129-themes" />
 </head>
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">Yrashka's <span>Playground</span></a>
+      <nav class="topbar-right">
+        <a href="https://github.com/Yrashka200" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="menu-trigger" id="menuTrigger" type="button" aria-label="Open options menu" aria-expanded="false" aria-controls="optionsMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+      <nav class="options-menu" id="optionsMenu" aria-label="Main menu" hidden>
+        <a class="options-menu-item" href="settings.html">Settings</a>
+        <a class="options-menu-item" href="index.html">Projects</a>
+        <a class="options-menu-item" href="changes.html">Changes</a>
+      </nav>
+    </div>
+  </header>
   <main class="changes-widget">
     <section class="changelog-card">
-      <h2>Latest from my changelog</h2>
+      <h1>Project changes</h1>
       <ol class="changelog-timeline">
         <li class="changelog-entry">
           <time datetime="2026-11-28">November 28, 2026</time>
@@ -27,9 +44,34 @@
           <time datetime="2026-11-28">November 28, 2026</time>
           <p>ZIP downloads can try another GitHub server when one is unavailable.</p>
         </li>
+        <li class="changelog-entry">
+          <time datetime="2026-11-29">November 29, 2026</time>
+          <p>Added a GitHub-inspired options menu with quick links to Settings, Projects, and Changes.</p>
+        </li>
+        <li class="changelog-entry">
+          <time datetime="2026-11-29">November 29, 2026</time>
+          <p>Added a Settings preference to reduce animations and transitions across the site.</p>
+        </li>
+        <li class="changelog-entry">
+          <time datetime="2026-11-29">November 29, 2026</time>
+          <p>Changes can now be opened directly from the options menu.</p>
+        </li>
+        <li class="changelog-entry">
+          <time datetime="2026-11-29">November 29, 2026</time>
+          <p>Settings, Projects, and Changes now each open as their own page.</p>
+        </li>
+        <li class="changelog-entry">
+          <time datetime="2026-11-29">November 29, 2026</time>
+          <p>Added Dark, Light, and Green theme options that persist across pages.</p>
+        </li>
       </ol>
-      <a class="changelog-link" href="changes.html" target="_top">Open full changelog →</a>
+      <a class="changelog-link" href="index.html" target="_top">← Back to projects</a>
     </section>
   </main>
+  <footer>
+    <p>Built by <a href="https://github.com/Yrashka200" target="_blank" rel="noopener">Yrashka200</a></p>
+  </footer>
+  <script src="js/settings.js"></script>
+  <script src="js/navigation.js"></script>
 </body>
 </html>

@@ -378,3 +378,6 @@ loadProjects()
     empty.style.display = "block";
   });
 loadGists();
+
+const initialView = new URLSearchParams(window.location.search).get("view");
+if (initialView === "changes") switchView("changes");
