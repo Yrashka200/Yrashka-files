@@ -150,6 +150,10 @@
     {
       "name": "repo_downloader",
       "runtime": "none"
+    },
+    {
+      "name": "Yrashka-files",
+      "runtime": "none"
     }
   ]
 }
