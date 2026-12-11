@@ -50,10 +50,6 @@
       "runtime": "none"
     },
     {
-      "name": "LazyVim-",
-      "runtime": "none"
-    },
-    {
       "name": "Music-app",
       "runtime": "iframe",
       "entry": "index.html"
@@ -152,11 +148,11 @@
       "runtime": "none"
     },
     {
-      "name": "Yrashka-files",
+      "name": "New_Year_is_coming",
       "runtime": "none"
     },
     {
-      "name": "New_Year_is_coming",
+      "name": "Yrashka-files",
       "runtime": "none"
     }
   ]
