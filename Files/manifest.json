@@ -4,7 +4,7 @@
       "name": "blog.yrashka.github.io",
       "lang": "HTML",
       "updated": "2026-05-30",
-      "updatedAt": "2026-05-30",
+      "updatedAt": "2026-05-30T19:19:48Z",
       "runtime": "iframe",
       "entry": "index.html"
     },
@@ -12,14 +12,14 @@
       "name": "Brawl-Stars-Profile-bot",
       "lang": "Python",
       "updated": "2026-02-05",
-      "updatedAt": "2026-02-05",
+      "updatedAt": "2026-02-05T10:58:39Z",
       "runtime": "none"
     },
     {
       "name": "Chrome-lite",
       "lang": "JavaScript",
       "updated": "2026-12-08",
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-08T19:11:40Z",
       "runtime": "extension",
       "entry": "popup.html"
     },
@@ -27,21 +27,21 @@
       "name": "Credit-card-generator",
       "lang": "Python",
       "updated": "2026-03-10",
-      "updatedAt": "2026-03-10",
+      "updatedAt": "2026-03-10T18:42:10Z",
       "runtime": "none"
     },
     {
       "name": "day-log-system",
       "lang": "Python",
       "updated": "2026-12-06",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-06T11:00:24Z",
       "runtime": "none"
     },
     {
       "name": "Devlist",
       "lang": "JavaScript",
       "updated": "2026-09-15",
-      "updatedAt": "2026-09-15",
+      "updatedAt": "2026-09-15T15:47:53Z",
       "runtime": "iframe",
       "entry": "index.html"
     },
@@ -49,21 +49,21 @@
       "name": "EasyVim",
       "lang": "Lua",
       "updated": "2026-11-15",
-      "updatedAt": "2026-11-15",
+      "updatedAt": "2026-11-15T07:00:40Z",
       "runtime": "none"
     },
     {
       "name": "Free-Web-Development-Resources",
       "lang": "",
       "updated": "2026-09-19",
-      "updatedAt": "2026-09-19",
+      "updatedAt": "2026-09-19T07:18:52Z",
       "runtime": "none"
     },
     {
       "name": "Games",
       "lang": "JavaScript",
       "updated": "2026-07-01",
-      "updatedAt": "2026-07-01",
+      "updatedAt": "2026-07-01T12:25:20Z",
       "runtime": "iframe",
       "entry": "index.html"
     },
@@ -71,22 +71,22 @@
       "name": "Github-explorer",
       "lang": "HTML",
       "updated": "2026-11-04",
-      "updatedAt": "2026-11-04",
+      "updatedAt": "2026-11-04T16:08:35Z",
       "runtime": "iframe",
       "entry": "index.html"
     },
     {
       "name": "js-basics",
-      "lang": "JavaScript",
+      "lang": "",
       "updated": "2026-09-23",
-      "updatedAt": "2026-09-23",
+      "updatedAt": "2026-09-23T07:42:34Z",
       "runtime": "none"
     },
     {
       "name": "Music-app",
       "lang": "JavaScript",
       "updated": "2026-04-10",
-      "updatedAt": "2026-04-10",
+      "updatedAt": "2026-04-10T15:00:02Z",
       "runtime": "iframe",
       "entry": "index.html"
     },
@@ -94,7 +94,7 @@
       "name": "notes-app",
       "lang": "CSS",
       "updated": "2026-04-24",
-      "updatedAt": "2026-04-24",
+      "updatedAt": "2026-04-24T09:31:05Z",
       "runtime": "iframe",
       "entry": "index.html"
     },
@@ -102,7 +102,7 @@
       "name": "Panchi",
       "lang": "HTML",
       "updated": "2026-08-27",
-      "updatedAt": "2026-08-27",
+      "updatedAt": "2026-08-27T19:44:35Z",
       "runtime": "iframe",
       "entry": "index.html"
     },
@@ -110,105 +110,105 @@
       "name": "Pc-Cleaner",
       "lang": "Python",
       "updated": "2026-02-05",
-      "updatedAt": "2026-02-05",
+      "updatedAt": "2026-02-05T10:54:29Z",
       "runtime": "none"
     },
     {
       "name": "Py-anime-Chat",
       "lang": "Python",
       "updated": "2026-02-05",
-      "updatedAt": "2026-02-05",
+      "updatedAt": "2026-02-05T11:02:49Z",
       "runtime": "none"
     },
     {
       "name": "PyASCII",
       "lang": "Python",
       "updated": "2026-02-05",
-      "updatedAt": "2026-02-05",
+      "updatedAt": "2026-02-05T10:45:53Z",
       "runtime": "none"
     },
     {
       "name": "PyOrganizer-",
       "lang": "Python",
       "updated": "2026-02-05",
-      "updatedAt": "2026-02-05",
+      "updatedAt": "2026-02-05T11:00:54Z",
       "runtime": "none"
     },
     {
       "name": "Python-codespace",
       "lang": "Shell",
       "updated": "2026-09-13",
-      "updatedAt": "2026-09-13",
+      "updatedAt": "2026-09-13T20:58:38Z",
       "runtime": "none"
     },
     {
       "name": "Python-for-begginers",
       "lang": "Python",
       "updated": "2026-02-05",
-      "updatedAt": "2026-02-05",
+      "updatedAt": "2026-02-05T10:56:50Z",
       "runtime": "none"
     },
     {
       "name": "Python-Project-Ideas-Generator",
       "lang": "Python",
       "updated": "2026-02-05",
-      "updatedAt": "2026-02-05",
+      "updatedAt": "2026-02-05T10:36:12Z",
       "runtime": "none"
     },
     {
       "name": "Readme-Generator",
       "lang": "Python",
       "updated": "2026-02-22",
-      "updatedAt": "2026-02-22",
+      "updatedAt": "2026-02-22T09:26:20Z",
       "runtime": "none"
     },
     {
       "name": "Screen-Time-Tracker",
       "lang": "Python",
       "updated": "2026-08-02",
-      "updatedAt": "2026-08-02",
+      "updatedAt": "2026-08-02T08:44:57Z",
       "runtime": "none"
     },
     {
       "name": "Telegram-Bot-Bio",
       "lang": "Python",
       "updated": "2026-02-05",
-      "updatedAt": "2026-02-05",
+      "updatedAt": "2026-02-05T10:33:04Z",
       "runtime": "none"
     },
     {
       "name": "Telegram-GithubBot",
       "lang": "Python",
       "updated": "2026-02-18",
-      "updatedAt": "2026-02-18",
+      "updatedAt": "2026-02-18T16:05:41Z",
       "runtime": "none"
     },
     {
       "name": "TermuxVim",
       "lang": "Shell",
       "updated": "2026-08-10",
-      "updatedAt": "2026-08-10",
+      "updatedAt": "2026-08-10T15:49:18Z",
       "runtime": "none"
     },
     {
       "name": "tg-prozy",
       "lang": "Python",
       "updated": "2026-06-17",
-      "updatedAt": "2026-06-17",
+      "updatedAt": "2026-06-17T05:11:27Z",
       "runtime": "none"
     },
     {
       "name": "theme-changer.nvim",
       "lang": "Lua",
       "updated": "2026-11-03",
-      "updatedAt": "2026-11-03",
+      "updatedAt": "2026-11-03T07:52:00Z",
       "runtime": "none"
     },
     {
       "name": "Weather-app",
       "lang": "Python",
       "updated": "2026-06-15",
-      "updatedAt": "2026-06-15",
+      "updatedAt": "2026-06-15T06:40:21Z",
       "runtime": "iframe",
       "entry": "templates/index.html"
     },
@@ -216,7 +216,7 @@
       "name": "Web-Portfolio",
       "lang": "HTML",
       "updated": "2026-03-22",
-      "updatedAt": "2026-03-22",
+      "updatedAt": "2026-03-22T18:41:38Z",
       "runtime": "iframe",
       "entry": "index.html"
     },
@@ -224,7 +224,7 @@
       "name": "youtube-fliter",
       "lang": "JavaScript",
       "updated": "2026-12-01",
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T15:31:06Z",
       "runtime": "extension",
       "entry": "popup.html"
     },
@@ -232,35 +232,35 @@
       "name": "Yrashka200",
       "lang": "Python",
       "updated": "2026-12-11",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-11T05:35:13Z",
       "runtime": "none"
     },
     {
       "name": "Go-notes",
-      "lang": "Go",
+      "lang": "",
       "updated": "2026-11-21",
-      "updatedAt": "2026-11-21",
+      "updatedAt": "2026-11-21T15:04:48Z",
       "runtime": "none"
     },
     {
       "name": "repo_downloader",
       "lang": "Python",
       "updated": "2026-11-26",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-11-26T17:49:31Z",
       "runtime": "none"
     },
     {
       "name": "New_Year_is_coming",
       "lang": "HTML",
       "updated": "2026-11-29",
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-11-29T19:10:39Z",
       "runtime": "none"
     },
     {
       "name": "Yrashka-files",
       "lang": "JavaScript",
       "updated": "2026-12-11",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-11T16:12:47Z",
       "runtime": "none"
     }
   ]
