@@ -48,6 +48,18 @@ def fetch_public_repositories():
         page += 1
 
 
+def update_sort_metadata(project, repository):
+    updated_at = repository.get("pushed_at") or repository.get("updated_at") or ""
+    metadata = {
+        "lang": repository.get("language") or "",
+        "updated": updated_at[:10],
+        "updatedAt": updated_at,
+    }
+    changed = any(project.get(key) != value for key, value in metadata.items())
+    project.update(metadata)
+    return changed
+
+
 def main():
     with MANIFEST_PATH.open(encoding="utf-8") as manifest_file:
         manifest = json.load(manifest_file)
@@ -56,19 +68,32 @@ def main():
         raise RuntimeError("Files/manifest.json must contain a projects array")
 
     projects = manifest["projects"]
-    existing_names = {
-        project["name"].casefold()
-        for project in projects
-        if isinstance(project, dict) and isinstance(project.get("name"), str)
-    }
+    repositories = fetch_public_repositories()
+    repositories_by_name = {repository["name"].casefold(): repository for repository in repositories}
+    changed = False
+    updated_projects = 0
+
+    for project in projects:
+        if not isinstance(project, dict) or not isinstance(project.get("name"), str):
+            continue
+        repository = repositories_by_name.pop(project["name"].casefold(), None)
+        if repository and update_sort_metadata(project, repository):
+            changed = True
+            updated_projects += 1
+
     new_projects = [
-        {"name": repository["name"], "runtime": "none"}
-        for repository in fetch_public_repositories()
-        if repository["name"].casefold() not in existing_names
+        {
+            "name": repository["name"],
+            "runtime": "none",
+            "lang": repository.get("language") or "",
+            "updated": (repository.get("pushed_at") or repository.get("updated_at") or "")[:10],
+            "updatedAt": repository.get("pushed_at") or repository.get("updated_at") or "",
+        }
+        for repository in repositories_by_name.values()
     ]
 
-    if not new_projects:
-        print("Manifest is up to date; no repositories added.")
+    if not new_projects and not changed:
+        print("Manifest is up to date.")
         return
 
     projects.extend(sorted(new_projects, key=lambda project: project["name"].casefold()))
@@ -76,7 +101,10 @@ def main():
         json.dump(manifest, manifest_file, indent=2, ensure_ascii=False)
         manifest_file.write("\n")
 
-    print(f"Added {len(new_projects)} public repositories to Files/manifest.json.")
+    print(
+        f"Updated sort metadata for {updated_projects} repositories and "
+        f"added {len(new_projects)} public repositories."
+    )
 
 
 if __name__ == "__main__":

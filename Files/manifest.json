@@ -2,157 +2,265 @@
   "projects": [
     {
       "name": "blog.yrashka.github.io",
+      "lang": "HTML",
+      "updated": "2026-05-30",
+      "updatedAt": "2026-05-30",
       "runtime": "iframe",
       "entry": "index.html"
     },
     {
       "name": "Brawl-Stars-Profile-bot",
+      "lang": "Python",
+      "updated": "2026-02-05",
+      "updatedAt": "2026-02-05",
       "runtime": "none"
     },
     {
       "name": "Chrome-lite",
+      "lang": "JavaScript",
+      "updated": "2026-12-08",
+      "updatedAt": "2026-12-08",
       "runtime": "extension",
       "entry": "popup.html"
     },
     {
       "name": "Credit-card-generator",
+      "lang": "Python",
+      "updated": "2026-03-10",
+      "updatedAt": "2026-03-10",
       "runtime": "none"
     },
     {
       "name": "day-log-system",
+      "lang": "Python",
+      "updated": "2026-12-06",
+      "updatedAt": "2026-12-06",
       "runtime": "none"
     },
     {
       "name": "Devlist",
+      "lang": "JavaScript",
+      "updated": "2026-09-15",
+      "updatedAt": "2026-09-15",
       "runtime": "iframe",
       "entry": "index.html"
     },
     {
       "name": "EasyVim",
+      "lang": "Lua",
+      "updated": "2026-11-15",
+      "updatedAt": "2026-11-15",
       "runtime": "none"
     },
     {
       "name": "Free-Web-Development-Resources",
+      "lang": "",
+      "updated": "2026-09-19",
+      "updatedAt": "2026-09-19",
       "runtime": "none"
     },
     {
       "name": "Games",
+      "lang": "JavaScript",
+      "updated": "2026-07-01",
+      "updatedAt": "2026-07-01",
       "runtime": "iframe",
       "entry": "index.html"
     },
     {
       "name": "Github-explorer",
+      "lang": "HTML",
+      "updated": "2026-11-04",
+      "updatedAt": "2026-11-04",
       "runtime": "iframe",
       "entry": "index.html"
     },
     {
       "name": "js-basics",
+      "lang": "JavaScript",
+      "updated": "2026-09-23",
+      "updatedAt": "2026-09-23",
       "runtime": "none"
     },
     {
       "name": "Music-app",
+      "lang": "JavaScript",
+      "updated": "2026-04-10",
+      "updatedAt": "2026-04-10",
       "runtime": "iframe",
       "entry": "index.html"
     },
     {
       "name": "notes-app",
+      "lang": "CSS",
+      "updated": "2026-04-24",
+      "updatedAt": "2026-04-24",
       "runtime": "iframe",
       "entry": "index.html"
     },
     {
       "name": "Panchi",
+      "lang": "HTML",
+      "updated": "2026-08-27",
+      "updatedAt": "2026-08-27",
       "runtime": "iframe",
       "entry": "index.html"
     },
     {
       "name": "Pc-Cleaner",
+      "lang": "Python",
+      "updated": "2026-02-05",
+      "updatedAt": "2026-02-05",
       "runtime": "none"
     },
     {
       "name": "Py-anime-Chat",
+      "lang": "Python",
+      "updated": "2026-02-05",
+      "updatedAt": "2026-02-05",
       "runtime": "none"
     },
     {
       "name": "PyASCII",
+      "lang": "Python",
+      "updated": "2026-02-05",
+      "updatedAt": "2026-02-05",
       "runtime": "none"
     },
     {
       "name": "PyOrganizer-",
+      "lang": "Python",
+      "updated": "2026-02-05",
+      "updatedAt": "2026-02-05",
       "runtime": "none"
     },
     {
       "name": "Python-codespace",
+      "lang": "Shell",
+      "updated": "2026-09-13",
+      "updatedAt": "2026-09-13",
       "runtime": "none"
     },
     {
       "name": "Python-for-begginers",
+      "lang": "Python",
+      "updated": "2026-02-05",
+      "updatedAt": "2026-02-05",
       "runtime": "none"
     },
     {
       "name": "Python-Project-Ideas-Generator",
+      "lang": "Python",
+      "updated": "2026-02-05",
+      "updatedAt": "2026-02-05",
       "runtime": "none"
     },
     {
       "name": "Readme-Generator",
+      "lang": "Python",
+      "updated": "2026-02-22",
+      "updatedAt": "2026-02-22",
       "runtime": "none"
     },
     {
       "name": "Screen-Time-Tracker",
+      "lang": "Python",
+      "updated": "2026-08-02",
+      "updatedAt": "2026-08-02",
       "runtime": "none"
     },
     {
       "name": "Telegram-Bot-Bio",
+      "lang": "Python",
+      "updated": "2026-02-05",
+      "updatedAt": "2026-02-05",
       "runtime": "none"
     },
     {
       "name": "Telegram-GithubBot",
+      "lang": "Python",
+      "updated": "2026-02-18",
+      "updatedAt": "2026-02-18",
       "runtime": "none"
     },
     {
       "name": "TermuxVim",
+      "lang": "Shell",
+      "updated": "2026-08-10",
+      "updatedAt": "2026-08-10",
       "runtime": "none"
     },
     {
       "name": "tg-prozy",
+      "lang": "Python",
+      "updated": "2026-06-17",
+      "updatedAt": "2026-06-17",
       "runtime": "none"
     },
     {
       "name": "theme-changer.nvim",
+      "lang": "Lua",
+      "updated": "2026-11-03",
+      "updatedAt": "2026-11-03",
       "runtime": "none"
     },
     {
       "name": "Weather-app",
+      "lang": "Python",
+      "updated": "2026-06-15",
+      "updatedAt": "2026-06-15",
       "runtime": "iframe",
       "entry": "templates/index.html"
     },
     {
       "name": "Web-Portfolio",
+      "lang": "HTML",
+      "updated": "2026-03-22",
+      "updatedAt": "2026-03-22",
       "runtime": "iframe",
       "entry": "index.html"
     },
     {
       "name": "youtube-fliter",
+      "lang": "JavaScript",
+      "updated": "2026-12-01",
+      "updatedAt": "2026-12-01",
       "runtime": "extension",
       "entry": "popup.html"
     },
     {
       "name": "Yrashka200",
+      "lang": "Python",
+      "updated": "2026-12-11",
+      "updatedAt": "2026-12-11",
       "runtime": "none"
     },
     {
       "name": "Go-notes",
+      "lang": "Go",
+      "updated": "2026-11-21",
+      "updatedAt": "2026-11-21",
       "runtime": "none"
     },
     {
       "name": "repo_downloader",
+      "lang": "Python",
+      "updated": "2026-11-26",
+      "updatedAt": "2026-11-26",
       "runtime": "none"
     },
     {
       "name": "New_Year_is_coming",
+      "lang": "HTML",
+      "updated": "2026-11-29",
+      "updatedAt": "2026-11-29",
       "runtime": "none"
     },
     {
       "name": "Yrashka-files",
+      "lang": "JavaScript",
+      "updated": "2026-12-11",
+      "updatedAt": "2026-12-11",
       "runtime": "none"
     }
   ]
