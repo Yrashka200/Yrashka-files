@@ -414,6 +414,13 @@ function escapeHtml(str) {
 /* =========================================================
    INIT
    ========================================================= */
+window.addEventListener("projectsupdated", () => {
+  filteredProjects = searchProjects(searchInput.value.toLowerCase().trim());
+  if (currentView !== "files") return;
+  renderCount();
+  renderGrid(sortProjects(filteredProjects));
+});
+
 countLabel.textContent = "Loading repositories…";
 loadProjects()
   .then(({ projects }) => {

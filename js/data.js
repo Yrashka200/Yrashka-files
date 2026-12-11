@@ -224,93 +224,98 @@ function zipUrl(p) {
    3) Встроенный BUILTIN_PROJECTS
    ========================================================= */
 async function loadProjects() {
-  // 1) GitHub API
-  try {
-    const repos = [];
-    for (let page = 1; ; page++) {
-      const separator = GITHUB_API.includes("?") ? "&" : "?";
-      const res = await fetch(`${GITHUB_API}${separator}page=${page}`, {
-        headers: { Accept: "application/vnd.github+json" }
-      });
-      if (!res.ok) throw new Error(`GitHub API: HTTP ${res.status}`);
-      const pageRepos = await res.json();
-      if (!Array.isArray(pageRepos)) throw new Error("Invalid repo list");
-      repos.push(...pageRepos);
-      if (pageRepos.length < 100) break;
-    }
-    if (!Array.isArray(repos) || repos.length === 0) throw new Error("Empty repo list");
+  let localProjects = null;
 
-    PROJECTS = repos.map(mapRepo);
-
-    // Мёрджим локальные метаданные (runtime/entry/tree) поверх API-данных,
-    // если есть manifest.json — чтобы live-превью работало.
-    try {
-      const lr = await fetch("Files/manifest.json", { cache: "no-store" });
-      if (lr.ok) {
-        const data = await lr.json();
-        const list = Array.isArray(data) ? data : data.projects;
-        if (Array.isArray(list)) {
-          const localByName = Object.fromEntries(list.map((x) => [x.name, x]));
-          PROJECTS = PROJECTS.map((p) => {
-            const lp = localByName[p.name];
-            if (!lp) return p;
-            return {
-              ...p,
-              runtime: lp.runtime || p.runtime,
-              entry: lp.entry || p.entry,
-              updatedAt: lp.updatedAt || lp.updated_at || lp.pushed_at || p.updatedAt,
-              tree: lp.tree || p.tree,
-              files: (lp.files && lp.files.length) ? lp.files : p.files,
-              zip: lp.zip || p.zip,
-              desc: lp.desc || p.desc,
-              topics: (lp.topics && lp.topics.length) ? lp.topics : p.topics
-            };
-          });
-        }
-      }
-    } catch (err) {
-      console.warn("[data] Local project metadata failed:", err.message);
-    }
-
-    return { source: "github", projects: PROJECTS };
-  } catch (err) {
-    console.warn("[data] GitHub API failed:", err.message);
-  }
-
-  // 2) Локальный манифест
+  // Сначала показываем локальный манифест, не ожидая ответа GitHub API.
   try {
     const res = await fetch("Files/manifest.json", { cache: "no-store" });
     if (!res.ok) throw new Error(`manifest: HTTP ${res.status}`);
     const data = await res.json();
     const list = Array.isArray(data) ? data : data.projects;
     if (!Array.isArray(list) || list.length === 0) throw new Error("Empty manifest");
-
-    PROJECTS = list.map((p) => ({
-      name: p.name,
-      desc: p.desc || "",
-      lang: p.lang || "",
-      private: !!p.private,
-      topics: p.topics || [],
-      updated: p.updated || "",
-      updatedAt: p.updatedAt || p.updated_at || p.pushed_at || p.updated || "",
-      runtime: p.runtime || "none",
-      entry: p.entry || "index.html",
-      files: p.files || [],
-      tree: p.tree || null,
-      default_branch: p.default_branch || "main",
-      zip: zipUrl({ name: p.name, default_branch: p.default_branch || "main" }),
-      source: "local"
-    }));
-    return { source: "local", projects: PROJECTS };
+    localProjects = list;
+    PROJECTS = mapManifestProjects(list);
   } catch (err) {
     console.warn("[data] Local manifest failed:", err.message);
   }
 
-  // 3) Встроенный fallback
+  if (PROJECTS.length > 0) {
+    refreshProjectsFromGitHub(localProjects);
+    return { source: "local", projects: PROJECTS };
+  }
+
+  // If the local manifest is unavailable, wait for the API as before.
+  try {
+    PROJECTS = await fetchGithubProjects();
+    return { source: "github", projects: PROJECTS };
+  } catch (err) {
+    console.warn("[data] GitHub API failed:", err.message);
+  }
+
   PROJECTS = BUILTIN_PROJECTS
     .filter((p) => !p.private)
     .map((p) => ({ ...p, source: "builtin" }));
   return { source: "builtin", projects: PROJECTS };
+}
+
+function mapManifestProjects(list) {
+  return list.map((p) => ({
+    name: p.name,
+    desc: p.desc || "",
+    lang: p.lang || "",
+    private: !!p.private,
+    topics: p.topics || [],
+    updated: p.updated || "",
+    updatedAt: p.updatedAt || p.updated_at || p.pushed_at || p.updated || "",
+    runtime: p.runtime || "none",
+    entry: p.entry || "index.html",
+    files: p.files || [],
+    tree: p.tree || null,
+    default_branch: p.default_branch || "main",
+    zip: zipUrl({ name: p.name, default_branch: p.default_branch || "main" }),
+    source: "local"
+  }));
+}
+
+async function fetchGithubProjects() {
+  const repos = [];
+  for (let page = 1; ; page++) {
+    const separator = GITHUB_API.includes("?") ? "&" : "?";
+    const res = await fetch(`${GITHUB_API}${separator}page=${page}`, {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!res.ok) throw new Error(`GitHub API: HTTP ${res.status}`);
+    const pageRepos = await res.json();
+    if (!Array.isArray(pageRepos)) throw new Error("Invalid repo list");
+    repos.push(...pageRepos);
+    if (pageRepos.length < 100) break;
+  }
+  if (repos.length === 0) throw new Error("Empty repo list");
+  return repos.map(mapRepo);
+}
+
+async function refreshProjectsFromGitHub(localProjects) {
+  try {
+    const repos = await fetchGithubProjects();
+    const localByName = Object.fromEntries((localProjects || []).map((p) => [p.name, p]));
+    PROJECTS = repos.map((p) => {
+      const lp = localByName[p.name];
+      if (!lp) return p;
+      return {
+        ...p,
+        runtime: lp.runtime || p.runtime,
+        entry: lp.entry || p.entry,
+        tree: lp.tree || p.tree,
+        files: (lp.files && lp.files.length) ? lp.files : p.files,
+        zip: lp.zip || p.zip,
+        desc: lp.desc || p.desc,
+        topics: (lp.topics && lp.topics.length) ? lp.topics : p.topics
+      };
+    });
+    window.dispatchEvent(new Event("projectsupdated"));
+  } catch (err) {
+    console.warn("[data] Background GitHub refresh failed:", err.message);
+  }
 }
 
 /* ---------- GitHub API repo → формат проекта ---------- */
