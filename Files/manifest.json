@@ -18,8 +18,8 @@
     {
       "name": "Chrome-lite",
       "lang": "JavaScript",
-      "updated": "2026-12-08",
-      "updatedAt": "2026-12-08T19:11:40Z",
+      "updated": "2026-12-15",
+      "updatedAt": "2026-12-15T10:11:58Z",
       "runtime": "extension",
       "entry": "popup.html"
     },
@@ -231,8 +231,8 @@
     {
       "name": "Yrashka200",
       "lang": "Python",
-      "updated": "2026-12-14",
-      "updatedAt": "2026-12-14T19:35:12Z",
+      "updated": "2026-12-15",
+      "updatedAt": "2026-12-15T09:49:41Z",
       "runtime": "none"
     },
     {
@@ -260,7 +260,7 @@
       "name": "Yrashka-files",
       "lang": "JavaScript",
       "updated": "2026-12-14",
-      "updatedAt": "2026-12-14T04:15:54Z",
+      "updatedAt": "2026-12-14T22:09:21Z",
       "runtime": "none"
     },
     {
