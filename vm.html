@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Machine — Yrashka's Playground</title>
+  <link rel="stylesheet" href="css/style.css?v=20261226-vm" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="logo">Yrashka's <span>Playground</span></a>
+      <nav class="topbar-right">
+        <a href="https://github.com/Yrashka200" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="menu-trigger" id="menuTrigger" type="button" aria-label="Open options menu" aria-expanded="false" aria-controls="optionsMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+      <nav class="options-menu" id="optionsMenu" aria-label="Main menu" hidden>
+        <a class="options-menu-item" href="settings.html">Settings</a>
+        <a class="options-menu-item" href="index.html">Projects</a>
+        <a class="options-menu-item" href="vm.html">Virtual Machine</a>
+        <a class="options-menu-item" href="changes.html">Changes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="vm-shell">
+    <aside class="vm-sidebar">
+      <div class="vm-brand">
+        <span class="vm-status-dot"></span>
+        <div>
+          <strong>Virtual Machine</strong>
+          <span id="vmStatusText">No session</span>
+        </div>
+      </div>
+
+      <div class="vm-dropzone" id="vmDropzone">
+        <div class="vm-drop-icon" aria-hidden="true">＋</div>
+        <strong>Load project</strong>
+        <span>Folder or files</span>
+        <div class="vm-load-actions">
+          <button class="btn btn-primary" id="vmPickFolder" type="button">Folder</button>
+          <button class="btn" id="vmPickFiles" type="button">Files</button>
+        </div>
+        <input id="vmFileInput" type="file" multiple hidden />
+      </div>
+
+      <div class="vm-file-explorer" id="vmFileExplorer">
+        <div class="vm-section-title">
+          <span>Workspace</span>
+          <span id="vmFileCount">0 files</span>
+        </div>
+        <div class="vm-file-list" id="vmFileList">
+          <div class="vm-empty-files">No project loaded</div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="vm-workspace">
+      <header class="vm-toolbar">
+        <div class="vm-session">
+          <span class="vm-os-icon" aria-hidden="true">▰</span>
+          <div>
+            <strong id="vmProjectName">No project</strong>
+            <span id="vmRuntimeName">Browser workspace</span>
+          </div>
+        </div>
+        <div class="vm-toolbar-actions">
+          <button class="btn" id="vmRestart" type="button" disabled>Restart</button>
+          <button class="btn" id="vmStop" type="button" disabled>Stop</button>
+        </div>
+      </header>
+
+      <div class="vm-screen" id="vmScreen">
+        <div class="vm-welcome">
+          <div class="vm-welcome-icon" aria-hidden="true">VM</div>
+          <h1>Local project workspace</h1>
+          <p>Load a project folder to run HTML, JavaScript, or standalone Python in an isolated browser session.</p>
+          <button class="btn btn-primary" id="vmWelcomeFolder" type="button">Open project folder</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by <a href="https://github.com/Yrashka200" target="_blank" rel="noopener">Yrashka200</a></p>
+  </footer>
+
+  <script src="js/navigation.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/virtual-machine.js"></script>
+</body>
+</html>

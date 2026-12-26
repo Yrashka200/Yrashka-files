@@ -610,7 +610,7 @@ function renderIframeRuntime(p, container) {
       </div>
       <div class="live-actions">
         <button class="btn" id="reloadLive">${icons.refresh} Reload</button>
-        <button class="btn" type="button" data-open-local-runner>Local copy</button>
+        <a class="btn" href="vm.html" rel="noopener">Open in VM</a>
         <a class="btn" href="${repoUrl(p)}" target="_blank" rel="noopener">${icons.github} GitHub</a>
       </div>
     </div>
@@ -724,7 +724,7 @@ function renderPythonRuntime(p, container) {
       </div>
       <div class="live-actions">
         <button class="btn" id="runPythonLive">${icons.play} Run</button>
-        <button class="btn" type="button" data-open-local-runner>Local copy</button>
+        <a class="btn" href="vm.html" rel="noopener">Open in VM</a>
       </div>
     </div>
     <div class="live-frame-wrap" id="liveFrameWrap">
@@ -791,7 +791,7 @@ function renderLocalLaunchCard(p, container, title, reason) {
         <strong>${escapeHtml(title)}</strong>
         <p>${escapeHtml(reason)}</p>
         <div class="live-blocked-actions">
-          <button class="btn btn-primary" type="button" data-open-local-runner>Choose local project</button>
+          <a class="btn btn-primary" href="vm.html" rel="noopener">Open in Virtual Machine</a>
           ${p.private ? "" : `<a class="btn" href="${repoUrl(p)}" target="_blank" rel="noopener">${icons.github} GitHub</a><button class="btn" type="button" id="runtimeDownloadBtn">${icons.download} Download ZIP</button>`}
         </div>
       </div>

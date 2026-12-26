@@ -1279,6 +1279,293 @@ footer a:hover { color: var(--accent); }
 }
 .local-runner-frame { width: 100%; height: 100%; border: 0; display: block; }
 
+/* ============ VIRTUAL MACHINE ============ */
+.vm-shell {
+  min-height: calc(100vh - 114px);
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 28px 24px;
+  gap: 14px;
+}
+
+.vm-sidebar,
+.vm-workspace {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+}
+
+.vm-sidebar {
+  height: calc(100vh - 134px);
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.vm-brand,
+.vm-toolbar,
+.vm-section-title {
+  display: flex;
+  align-items: center;
+}
+
+.vm-brand {
+  gap: 9px;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.vm-brand > div,
+.vm-session > div {
+  display: grid;
+}
+
+.vm-brand strong,
+.vm-session strong {
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.vm-brand span,
+.vm-session span {
+  color: var(--text-dim);
+  font-size: 0.68rem;
+}
+
+.vm-status-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.vm-status-dot.running {
+  background: #4ade80;
+  box-shadow: 0 0 9px rgba(74, 222, 128, 0.68);
+}
+
+.vm-dropzone {
+  margin: 12px;
+  min-height: 142px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border: 1px dashed var(--border-hover);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  text-align: center;
+  transition: 0.15s ease;
+}
+
+.vm-dropzone.dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft-bg);
+}
+
+.vm-drop-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  color: var(--accent-soft-text);
+  background: var(--accent-soft-bg);
+  font-size: 1rem;
+}
+
+.vm-dropzone strong { font-size: 0.82rem; }
+.vm-dropzone > span { color: var(--text-dim); font-size: 0.7rem; }
+
+.vm-load-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.vm-load-actions .btn {
+  padding: 5px 10px;
+  font-size: 0.72rem;
+}
+
+.vm-file-explorer {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.vm-section-title {
+  justify-content: space-between;
+  padding: 9px 12px;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.vm-section-title span:last-child {
+  color: var(--text-dim);
+  font-weight: 500;
+  text-transform: none;
+}
+
+.vm-file-list {
+  min-height: 0;
+  overflow: auto;
+  padding: 0 6px 8px;
+}
+
+.vm-empty-files {
+  padding: 24px 8px;
+  color: var(--text-dim);
+  text-align: center;
+  font-size: 0.74rem;
+}
+
+.vm-file {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 6px;
+  font-size: 0.72rem;
+  text-align: left;
+  cursor: default;
+}
+
+.vm-file:hover { background: var(--bg-hover); }
+.vm-file > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.vm-file-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-dim);
+  font-family: "SF Mono", Monaco, monospace;
+  font-size: 0.58rem;
+}
+
+.vm-workspace {
+  height: calc(100vh - 134px);
+  min-height: 520px;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr);
+}
+
+.vm-toolbar {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-soft));
+}
+
+.vm-session {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vm-os-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent-border);
+  border-radius: 9px;
+  background: var(--accent-soft-bg);
+  color: var(--accent-soft-text);
+}
+
+.vm-session strong,
+.vm-session span {
+  max-width: 340px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vm-toolbar-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.vm-toolbar-actions .btn {
+  padding: 6px 10px;
+  font-size: 0.72rem;
+}
+
+.vm-screen {
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 40%, var(--bg-glow), transparent 48%),
+    var(--bg);
+}
+
+.vm-welcome {
+  max-width: 470px;
+  padding: 28px;
+  text-align: center;
+}
+
+.vm-welcome-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 15px;
+  background: var(--accent-soft-bg);
+  color: var(--accent-soft-text);
+  font-family: "SF Mono", Monaco, monospace;
+  font-weight: 700;
+  box-shadow: 0 12px 34px var(--accent-glow);
+}
+
+.vm-welcome h1 {
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+}
+
+.vm-welcome p {
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.vm-frame {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  background: #fff;
+}
+
 /* ============ BREADCRUMBS ============ */
 .crumbs {
   display: flex;
@@ -1481,6 +1768,25 @@ footer a:hover { color: var(--accent); }
   .changes-widget { padding: 10px; }
   .changelog-card { padding: 17px; }
   .settings-card { padding: 18px; }
+  .vm-shell {
+    min-height: calc(100vh - 86px);
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(480px, 1fr);
+    padding: 10px;
+  }
+  .vm-sidebar {
+    height: auto;
+    min-height: 0;
+  }
+  .vm-dropzone { min-height: 118px; }
+  .vm-file-explorer {
+    max-height: 150px;
+  }
+  .vm-workspace {
+    height: calc(100vh - 360px);
+    min-height: 480px;
+  }
+  .vm-toolbar-actions .btn { padding: 6px 8px; }
 }
 
 .embedded .topbar,
