@@ -1,6 +1,6 @@
 const reduceMotion = document.getElementById("reduceMotion");
 const themeSelect = document.getElementById("themeSelect");
-const availableThemes = new Set(["dark", "light", "green"]);
+const availableThemes = new Set(["dark", "light", "green", "new-year"]);
 let reduceMotionEnabled = false;
 let selectedTheme = "green";
 

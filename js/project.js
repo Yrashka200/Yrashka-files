@@ -116,7 +116,7 @@ function renderNotFound() {
    ========================================================= */
 function renderProject(p) {
   const url = repoUrl(p);
-  const canRun = p.runtime === "iframe";
+  const canRun = p.runtime === "iframe" || p.lang === "Python" || p.lang === "HTML" || p.lang === "JavaScript";
 
   document.title = `${p.name} — Yrashka's Playground`;
 
@@ -140,7 +140,7 @@ function renderProject(p) {
 
     <div class="tabs">
       <button class="tab active" data-tab="files">Files</button>
-      <button class="tab" data-tab="live">${icons.play} Live ${canRun ? "" : "🔒"}</button>
+      <button class="tab" data-tab="live">${icons.play} Live ${canRun ? "" : "⌁"}</button>
       <button class="tab" data-tab="about">About</button>
     </div>
 
@@ -558,22 +558,59 @@ function renderFileError(body, p, err) {
    LIVE TAB
    ========================================================= */
 function renderLiveTab(p, container) {
-  if (p.runtime !== "iframe") {
-    return renderBlocked(p, container, "This project does not have a supported browser preview.");
-  }
   if (p.private) {
-    return renderBlocked(p, container, "Private repository — source can't be loaded.");
+    return renderLocalLaunchCard(p, container, "Private repository", "Choose a downloaded local copy to test it without uploading source code.");
   }
 
+  const runtime = detectProjectRuntime(p);
+  if (runtime === "iframe") {
+    return renderIframeRuntime(p, container);
+  }
+  if (runtime === "python") {
+    return renderPythonRuntime(p, container);
+  }
+  if (runtime === "extension") {
+    return renderExtensionRuntime(p, container);
+  }
+
+  return renderLocalLaunchCard(p, container, "Local runtime", getLocalRuntimeDescription(p));
+}
+
+function detectProjectRuntime(p) {
+  if (p.runtime === "iframe") return "iframe";
+  if (p.runtime === "extension") return "extension";
+  if (/^python$/i.test(p.lang || "") || /\.(py)$/i.test(p.entry || "")) return "python";
+  if (["HTML", "JavaScript", "CSS", "TypeScript"].includes(p.lang)) return "iframe";
+  if (/\.(html?|js|css)$/i.test(p.entry || "") && p.entry) return "iframe";
+  return "local";
+}
+
+function getLocalRuntimeDescription(p) {
+  const descriptions = {
+    "Lua": "Open a Lua project locally in Neovim or another Lua-capable editor.",
+    "Shell": "Run this shell project in a local terminal.",
+    "Go": "Run this project with Go in a terminal.",
+    "C#": "Open this project in an IDE such as Visual Studio.",
+    "C++": "Build this project locally with a C/C++ toolchain.",
+    "C": "Build this project locally with a C/C++ toolchain.",
+    "Rust": "Run this project with Cargo.",
+    "Java": "Open this project in Java IDE or run it with the configured build tool.",
+    "TypeScript": "Run this project locally with Node.js or a compatible development server."
+  };
+  return descriptions[p.lang] || "This project needs a runtime that is not available inside a browser.";
+}
+
+function renderIframeRuntime(p, container) {
   container.innerHTML = `
     <div class="live-toolbar">
       <div class="live-status">
         <span class="live-dot"></span>
-        <span>Live preview</span>
-        <span class="live-path">${p.runtime}</span>
+        <span>Browser preview</span>
+        <span class="live-path">HTML / JS</span>
       </div>
       <div class="live-actions">
         <button class="btn" id="reloadLive">${icons.refresh} Reload</button>
+        <button class="btn" type="button" data-open-local-runner>Local copy</button>
         <a class="btn" href="${repoUrl(p)}" target="_blank" rel="noopener">${icons.github} GitHub</a>
       </div>
     </div>
@@ -588,19 +625,62 @@ function renderLiveTab(p, container) {
 }
 
 function launchRuntime(p, wrap) {
-  if (p.runtime === "iframe") return launchIframe(p, wrap);
-  return renderBlocked(p, wrap.parentElement, "Runtime not wired up yet.");
+  if (detectProjectRuntime(p) === "iframe") return launchIframe(p, wrap);
+  if (detectProjectRuntime(p) === "python") return launchPython(p, wrap);
+  return renderLocalLaunchCard(p, wrap.parentElement, "Local runtime", getLocalRuntimeDescription(p));
+}
+
+function flattenProjectTree(tree, prefix = "") {
+  const files = [];
+  for (const node of tree || []) {
+    if (node.type === "dir") {
+      files.push(...flattenProjectTree(node.children || [], prefix ? `${prefix}/${node.name}` : node.name));
+    } else if (node.type === "file") {
+      files.push(prefix ? `${prefix}/${node.name}` : node.name);
+    }
+  }
+  return files;
+}
+
+async function findBrowserEntry(p) {
+  if (p.entry && /\.(html?|js|css)$/i.test(p.entry)) {
+    try {
+      await fetchFileWithFallback(p, p.entry);
+      return p.entry;
+    } catch (_) {}
+  }
+
+  let candidates = p.files ? p.files.map((file) => file.name) : [];
+  if (p.tree && p.tree.length) candidates = flattenProjectTree(p.tree);
+  if (!candidates.length && !p.private) {
+    try {
+      const tree = await buildTreeFromFiles(p);
+      candidates = flattenProjectTree(tree);
+    } catch (_) {}
+  }
+
+  const preferred = [
+    "index.html", "src/index.html", "public/index.html", "dist/index.html",
+    "app/index.html", "templates/index.html"
+  ];
+  for (const candidate of preferred) {
+    if (candidates.includes(candidate)) return candidate;
+  }
+  const html = candidates.find((path) => /\.html?$/i.test(path));
+  if (html) return html;
+  throw new Error("No browser entry file (HTML) was found in this repository.");
 }
 
 async function launchIframe(p, wrap) {
   wrap.innerHTML = `<div class="file-viewer-loading">${icons.spinner}<span>Building HTML preview…</span></div>`;
   try {
     const rawBase = `https://raw.githubusercontent.com/${encodeURIComponent(GITHUB_USERNAME)}/${encodeURIComponent(p.name)}/${(p.default_branch || "main").split("/").map(encodeURIComponent).join("/")}/`;
-    const html = await fetchFileWithFallback(p, p.entry);
+    const entry = await findBrowserEntry(p);
+    const html = await fetchFileWithFallback(p, entry);
     const parsed = new DOMParser().parseFromString(html, "text/html");
     parsed.querySelectorAll("base").forEach((base) => base.remove());
     const base = parsed.createElement("base");
-    base.href = new URL(p.entry.split("/").map(encodeURIComponent).join("/"), rawBase).href;
+    base.href = new URL(entry.split("/").map(encodeURIComponent).join("/"), rawBase).href;
     parsed.head.prepend(base);
 
     const iframe = document.createElement("iframe");
@@ -615,19 +695,112 @@ async function launchIframe(p, wrap) {
   }
 }
 
-function renderBlocked(p, container, reason) {
+async function findPythonEntry(p) {
+  let candidates = p.files ? p.files.map((file) => file.name) : [];
+  if (p.tree && p.tree.length) candidates = flattenProjectTree(p.tree);
+  if (!candidates.length && !p.private) {
+    try {
+      candidates = flattenProjectTree(await buildTreeFromFiles(p));
+    } catch (_) {}
+  }
+
+  const preferred = ["main.py", "app.py", "run.py", "src/main.py", "src/app.py", "bot.py"];
+  for (const candidate of preferred) {
+    if (candidates.includes(candidate)) return candidate;
+  }
+  if (p.entry && /\.py$/i.test(p.entry) && candidates.includes(p.entry)) return p.entry;
+  const entry = candidates.find((path) => /\.py$/i.test(path));
+  if (entry) return entry;
+  throw new Error("No Python entry file was found in this repository.");
+}
+
+function renderPythonRuntime(p, container) {
   container.innerHTML = `
-    <div class="live-blocked">
-      <div class="live-blocked-icon">▶</div>
-      <strong>Can't run in browser</strong>
-      <p>${reason}</p>
-      <div class="live-blocked-actions">
-        <a class="btn" href="${repoUrl(p)}" target="_blank" rel="noopener">${icons.github} Open on GitHub</a>
-        ${!p.private ? projectDownloadMarkup() : ""}
+    <div class="live-toolbar">
+      <div class="live-status">
+        <span class="live-dot"></span>
+        <span>Python browser runtime</span>
+        <span class="live-path">Pyodide</span>
+      </div>
+      <div class="live-actions">
+        <button class="btn" id="runPythonLive">${icons.play} Run</button>
+        <button class="btn" type="button" data-open-local-runner>Local copy</button>
+      </div>
+    </div>
+    <div class="live-frame-wrap" id="liveFrameWrap">
+      <div class="file-viewer-loading">${icons.spinner}<span>Ready to start Python…</span></div>
+    </div>
+  `;
+
+  const wrap = document.getElementById("liveFrameWrap");
+  document.getElementById("runPythonLive").addEventListener("click", () => launchPython(p, wrap));
+}
+
+async function launchPython(p, wrap) {
+  wrap.innerHTML = `<div class="file-viewer-loading">${icons.spinner}<span>Loading Python runtime…</span></div>`;
+  try {
+    const entry = await findPythonEntry(p);
+    const code = await fetchFileWithFallback(p, entry);
+    const iframe = document.createElement("iframe");
+    iframe.className = "live-frame";
+    iframe.title = `${p.name} Python preview`;
+    iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
+    iframe.srcdoc = `<!doctype html>
+      <html><head><meta charset="utf-8"><style>
+        html,body{margin:0;min-height:100%;background:#071612;color:#eef5f0;font:14px Consolas,monospace}
+        #terminal{white-space:pre-wrap;padding:18px;overflow:auto}.error{color:#ff9ba2}.loading{color:#f7c66a}
+      </style></head><body><pre id="terminal" class="loading">Loading Python runtime…</pre>
+      <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"><\/script>
+      <script>
+        (async () => {
+          const terminal = document.getElementById("terminal");
+          try {
+            const pyodide = await loadPyodide();
+            pyodide.setStdout({ batched: (text) => { terminal.className = ""; terminal.textContent += text + "\\n"; } });
+            pyodide.setStderr({ batched: (text) => { terminal.className = "error"; terminal.textContent += text + "\\n"; } });
+            terminal.className = "";
+            terminal.textContent = "";
+            await pyodide.runPythonAsync(${JSON.stringify(code)}, { filename: ${JSON.stringify(entry)} });
+          } catch (error) {
+            terminal.className = "error";
+            terminal.textContent = String(error && error.message ? error.message : error);
+          }
+        })();
+      <\/script></body></html>`;
+    wrap.innerHTML = "";
+    wrap.appendChild(iframe);
+  } catch (err) {
+    wrap.innerHTML = `<div class="file-viewer-error"><div class="file-viewer-error-icon">⚠</div><div><strong>Python preview unavailable</strong><p>${escapeHtml(err.message)}</p></div></div>`;
+  }
+}
+
+function renderExtensionRuntime(p, container) {
+  renderLocalLaunchCard(
+    p,
+    container,
+    "Browser extension",
+    "Download the project, open chrome://extensions, enable Developer mode, then choose Load unpacked."
+  );
+}
+
+function renderLocalLaunchCard(p, container, title, reason) {
+  container.innerHTML = `
+    <div class="live-blocked runtime-launch-card">
+      <div>
+        <div class="live-blocked-icon">▶</div>
+        <strong>${escapeHtml(title)}</strong>
+        <p>${escapeHtml(reason)}</p>
+        <div class="live-blocked-actions">
+          <button class="btn btn-primary" type="button" data-open-local-runner>Choose local project</button>
+          ${p.private ? "" : `<a class="btn" href="${repoUrl(p)}" target="_blank" rel="noopener">${icons.github} GitHub</a><button class="btn" type="button" id="runtimeDownloadBtn">${icons.download} Download ZIP</button>`}
+        </div>
       </div>
     </div>
   `;
-  if (!p.private) setupProjectDownload(p);
+  if (!p.private) {
+    const download = document.getElementById("runtimeDownloadBtn");
+    if (download) download.addEventListener("click", () => window.location.assign(zipUrl(p)));
+  }
 }
 
 /* =========================================================
