@@ -223,8 +223,8 @@
     {
       "name": "youtube-fliter",
       "lang": "JavaScript",
-      "updated": "2026-12-22",
-      "updatedAt": "2026-12-22T13:38:51Z",
+      "updated": "2026-12-30",
+      "updatedAt": "2026-12-30T09:48:12Z",
       "runtime": "extension",
       "entry": "popup.html"
     },
@@ -232,7 +232,7 @@
       "name": "Yrashka200",
       "lang": "Python",
       "updated": "2026-12-30",
-      "updatedAt": "2026-12-30T05:40:26Z",
+      "updatedAt": "2026-12-30T10:55:06Z",
       "runtime": "none"
     },
     {
@@ -260,7 +260,7 @@
       "name": "Yrashka-files",
       "lang": "JavaScript",
       "updated": "2026-12-30",
-      "updatedAt": "2026-12-30T00:17:14Z",
+      "updatedAt": "2026-12-30T07:44:53Z",
       "runtime": "none"
     },
     {
